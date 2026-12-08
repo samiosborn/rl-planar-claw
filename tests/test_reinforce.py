@@ -117,23 +117,29 @@ def test_compute_trajectory_loss_matches_manual_reconstruction():
         "episode_length": 4,
     }
 
-    loss = compute_trajectory_loss(policy, trajectory, gamma)
-
-    # Manual reconstruction: sum_t G_t log pi(a_t | s_t), negated
     returns = compute_returns(trajectory["rewards"], gamma)
-    expected_loss = 0.0
 
-    for state, action, G in zip(trajectory["states"], trajectory["actions"], returns):
-        state_tensor = torch.tensor(state, dtype=torch.float32)
-        action_tensor = torch.tensor(action, dtype=torch.long)
+    for discount_policy_gradient in (True, False):
+        loss = compute_trajectory_loss(
+            policy,
+            trajectory,
+            gamma,
+            discount_policy_gradient=discount_policy_gradient,
+        )
 
-        logits = policy.forward(state_tensor)
-        distribution = Categorical(logits=logits)
-        log_prob = distribution.log_prob(action_tensor).sum()
+        expected_loss = 0.0
+        for t, (state, action, G) in enumerate(zip(trajectory["states"], trajectory["actions"], returns)):
+            state_tensor = torch.tensor(state, dtype=torch.float32)
+            action_tensor = torch.tensor(action, dtype=torch.long)
 
-        expected_loss += -G * log_prob.item()
+            logits = policy.forward(state_tensor)
+            distribution = Categorical(logits=logits)
+            log_prob = distribution.log_prob(action_tensor).sum()
 
-    assert math.isclose(loss.item(), expected_loss, rel_tol=1e-5)
+            weight = (gamma ** t) if discount_policy_gradient else 1.0
+            expected_loss += -weight * G * log_prob.item()
+
+        assert math.isclose(loss.item(), expected_loss, rel_tol=1e-5)
 
 
 # Test the simple sequential (no-multiprocessing) debug path
@@ -163,7 +169,7 @@ def test_run_episode():
 
 # Test training on a full batch of trajectories, sampled in parallel
 def test_train_batch(pool):
-    batch_size = REINFORCE_CONFIG.BATCH_SIZE
+    batch_size = REINFORCE_CONFIG.NUM_TRAJECTORIES
 
     # Use reproducible policy initialisation
     with torch.random.fork_rng():

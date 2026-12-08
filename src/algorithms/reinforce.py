@@ -1,4 +1,42 @@
 # src/algorithms/reinforce.py
+"""Monte Carlo REINFORCE policy-gradient implementation for the planar claw task.
+
+Mathematical background
+-----------------------
+1. Discounted return objective:
+       J_gamma(theta) = E_{tau ~ pi_theta} [ sum_{t=0}^{T-1} gamma^t r_t ]
+
+2. Discounted reward-to-go from timestep t:
+       G_t = sum_{k=t}^{T-1} gamma^{k-t} r_k
+
+3. Score-function policy-gradient estimator for J_gamma(theta):
+   Differentiating J_gamma(theta) with respect to theta and applying causality
+   (future rewards do not depend on past actions) yields:
+       grad_theta J_gamma(theta)
+           = E_{tau ~ pi_theta} [ sum_{t=0}^{T-1} gamma^t grad_theta log pi_theta(a_t | s_t) G_t ].
+
+4. Why the leading gamma^t factor appears:
+   Inside J_gamma(theta), reward r_k is weighted by gamma^k = gamma^t * gamma^{k-t}.
+   Factoring out gamma^t leaves G_t = sum_{k=t}^{T-1} gamma^{k-t} r_k multiplied by
+   the leading temporal discount weight gamma^t. Without gamma^t, the estimator does
+   not match grad_theta J_gamma(theta) when gamma < 1.
+
+5. Historical implementation difference:
+   The historical estimator omitted the leading gamma^t factor while still using
+   discounted returns-to-go G_t:
+       g_historical = (1/N) sum_i sum_t grad_theta log pi_theta(a_{i,t} | s_{i,t}) G_{i,t}.
+   When gamma < 1, g_historical is neither the exact gradient of J_gamma(theta) nor
+   the exact gradient of the undiscounted episodic objective (because G_t is still
+   discounted). When gamma = 1.0, both estimators coincide.
+
+6. Configuration:
+   Select the estimator via `DISCOUNT_POLICY_GRADIENT` in `config/reinforce.py`
+   (or the `discount_policy_gradient` argument):
+   - True (default): apply the leading gamma^t factor.
+   - False: reproduce the historical estimator without the leading gamma^t factor.
+"""
+
+import math
 
 import numpy as np
 import torch
@@ -17,7 +55,6 @@ class PolicyNetwork(nn.Module):
 
         # Output layer
         self.output = nn.Linear(64, len(SIM_CONFIG.JOINTS) * len(SIM_CONFIG.JOINT_ACTION_VELOCITIES))
-
 
     # Forward pass
     def forward(self, state: torch.Tensor) -> torch.Tensor:
@@ -57,6 +94,15 @@ def sample_action(policy: PolicyNetwork, state: torch.Tensor) -> tuple[torch.Ten
     return actions, log_prob
 
 
+# Select deterministic greedy action from policy for a single state
+def greedy_action(policy: PolicyNetwork, state: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    logits = policy.forward(state)
+    distribution = Categorical(logits=logits)
+    actions = torch.argmax(logits, dim=-1)
+    log_prob = distribution.log_prob(actions).sum()
+    return actions, log_prob
+
+
 # Score already-chosen actions under the current policy
 def compute_action_log_probs(policy: PolicyNetwork, states: torch.Tensor, actions: torch.Tensor) -> torch.Tensor:
     # Logits for every timestep in one forward pass
@@ -72,8 +118,15 @@ def compute_action_log_probs(policy: PolicyNetwork, states: torch.Tensor, action
     return joint_log_probs.sum(dim=-1)
 
 
-# Compute returns-to-go
-def compute_returns(rewards, gamma):
+# Compute per-timestep policy entropy summed across the factorised joint distributions (in nats)
+def compute_policy_entropy(policy: PolicyNetwork, states: torch.Tensor) -> torch.Tensor:
+    logits = policy.forward(states)
+    distribution = Categorical(logits=logits)
+    return distribution.entropy().sum(dim=-1)
+
+
+# Compute returns-to-go G_t = sum_{k=t}^{T-1} gamma^{k-t} r_k
+def compute_returns(rewards, gamma: float) -> list[float]:
     # Initialise
     G = 0.0
     returns = []
@@ -89,45 +142,146 @@ def compute_returns(rewards, gamma):
     return returns
 
 
-# Compute policy loss from per-timestep log-probabilities and returns-to-go
-def compute_policy_loss(log_probs: torch.Tensor, returns: torch.Tensor) -> torch.Tensor:
-    # Monte Carlo policy objective (J) = sum_t G_t log pi(a_t | s_t)
-    policy_objective = (log_probs * returns).sum()
+# Compute leading temporal discount weights [1, gamma, gamma^2, ...] for a single trajectory
+def compute_temporal_discount_weights(
+    length: int,
+    gamma: float,
+    discount_policy_gradient: bool = True,
+    dtype: torch.dtype = torch.float32,
+    device: torch.device | None = None,
+) -> torch.Tensor:
+    """Return non-differentiable per-timestep weights starting at gamma^0 = 1.
+
+    When `discount_policy_gradient` is True, returns [gamma^0, gamma^1, ..., gamma^{T-1}].
+    When False, returns all ones [1, 1, ..., 1] to reproduce the historical estimator.
+    """
+    if length < 0:
+        raise ValueError(f"Trajectory length must be non-negative, got {length}")
+
+    if not discount_policy_gradient:
+        return torch.ones(length, dtype=dtype, device=device)
+
+    if length == 0:
+        return torch.empty(0, dtype=dtype, device=device)
+
+    exponents = torch.arange(length, dtype=dtype, device=device)
+    weights = torch.pow(torch.full((length,), float(gamma), dtype=dtype, device=device), exponents)
+    weights[0] = 1.0
+    return weights
+
+
+# Compute policy loss from per-timestep log-probabilities, returns-to-go, and optional temporal weights
+def compute_policy_loss(
+    log_probs: torch.Tensor,
+    returns: torch.Tensor,
+    discount_weights: torch.Tensor | None = None,
+) -> torch.Tensor:
+    """Compute negative Monte Carlo policy-gradient objective for a single trajectory.
+
+    Returns:
+        -sum_t w_t * G_t * log pi_theta(a_t | s_t)
+    where w_t = gamma^t when `discount_weights` is provided, or w_t = 1 otherwise.
+    Neither `returns` nor `discount_weights` participates in autograd.
+    """
+    detached_returns = returns.detach().to(dtype=log_probs.dtype, device=log_probs.device)
+
+    if discount_weights is None:
+        weighted_returns = detached_returns
+    else:
+        detached_weights = discount_weights.detach().to(dtype=log_probs.dtype, device=log_probs.device)
+        weighted_returns = detached_weights * detached_returns
+
+    policy_objective = (log_probs * weighted_returns).sum()
 
     # Gradient descent on negative objective = gradient ascent on objective
     return -policy_objective
 
 
 # Compute the REINFORCE loss for one complete trajectory
-def compute_trajectory_loss(policy: PolicyNetwork, trajectory: dict, gamma: float) -> torch.Tensor:
-    # Returns-to-go for this trajectory
-    returns = torch.tensor(compute_returns(trajectory["rewards"], gamma), dtype=torch.float32)
+def compute_trajectory_loss(
+    policy: PolicyNetwork,
+    trajectory: dict,
+    gamma: float,
+    discount_policy_gradient: bool = True,
+) -> torch.Tensor:
+    """Compute the REINFORCE minimisation loss for a single trajectory.
 
+    When `discount_policy_gradient=True`:
+        L_i(theta) = -sum_{t=0}^{T_i-1} gamma^t G_{i,t} log pi_theta(a_{i,t} | s_{i,t})
+    When `discount_policy_gradient=False` (historical estimator):
+        L_i(theta) = -sum_{t=0}^{T_i-1} G_{i,t} log pi_theta(a_{i,t} | s_{i,t})
+    """
     # Stored states and actions as tensors, via a single numpy array first
-    states = torch.tensor(np.array(trajectory["states"]), dtype=torch.float32)
+    param_dtype = next(policy.parameters()).dtype
+    states = torch.tensor(np.array(trajectory["states"]), dtype=param_dtype)
     actions = torch.tensor(np.array(trajectory["actions"]), dtype=torch.long)
 
     # Recompute log pi_theta(a_t | s_t) for every timestep in one forward pass
     log_probs = compute_action_log_probs(policy, states, actions)
 
-    return compute_policy_loss(log_probs, returns)
+    # Returns-to-go and temporal discount weights (detached from autograd)
+    returns = torch.tensor(
+        compute_returns(trajectory["rewards"], gamma),
+        dtype=log_probs.dtype,
+        device=log_probs.device,
+    )
+    discount_weights = compute_temporal_discount_weights(
+        len(trajectory["rewards"]),
+        gamma,
+        discount_policy_gradient=discount_policy_gradient,
+        dtype=log_probs.dtype,
+        device=log_probs.device,
+    )
+
+    return compute_policy_loss(log_probs, returns, discount_weights=discount_weights)
 
 
 # Run episode
-def run_episode(env, policy: PolicyNetwork, gamma: float):
+def run_episode(
+    env,
+    policy: PolicyNetwork,
+    gamma: float,
+    discount_policy_gradient: bool = True,
+):
     # Import episode sampler
     from src.rollout import sample_episode
 
     # Sample trajectory and compute loss
     trajectory = sample_episode(env, policy, sample_action)
-    loss = compute_trajectory_loss(policy, trajectory, gamma)
+    loss = compute_trajectory_loss(
+        policy,
+        trajectory,
+        gamma,
+        discount_policy_gradient=discount_policy_gradient,
+    )
 
     # Return trajectory and loss
     return trajectory, loss
 
 
+def _final_abs_angle_error(trajectory: dict) -> float:
+    if "final_angle_error" in trajectory:
+        return abs(float(trajectory["final_angle_error"]))
+    final_state = trajectory.get("final_state")
+    if final_state is not None and len(final_state) >= 16:
+        angle = math.atan2(float(final_state[14]), float(final_state[15]))
+        diff = SIM_CONFIG.TARGET_CUBE_ANGLE - angle
+        return abs(math.atan2(math.sin(diff), math.cos(diff)))
+    return float("nan")
+
+
 # Train policy from a batch of complete trajectories
-def train_batch(pool, policy: PolicyNetwork, optimiser, gamma: float, batch_size: int, seed_start: int):
+def train_batch(
+    pool,
+    policy: PolicyNetwork,
+    optimiser,
+    gamma: float,
+    batch_size: int,
+    seed_start: int,
+    discount_policy_gradient: bool = True,
+    success_threshold: float = 0.05,
+    episode_seeds: list[int] | None = None,
+):
     # Local import avoids a circular import
     from src.parallel_rollout import collect_trajectories_parallel
 
@@ -141,23 +295,54 @@ def train_batch(pool, policy: PolicyNetwork, optimiser, gamma: float, batch_size
     }
 
     # Sample batch_size complete trajectories in parallel
-    trajectories = collect_trajectories_parallel(
-        pool,
-        policy_state_dict,
-        batch_size,
-        seed_start,
-    )
+    if episode_seeds is None:
+        trajectories = collect_trajectories_parallel(
+            pool,
+            policy_state_dict,
+            batch_size,
+            seed_start,
+        )
+    else:
+        trajectories = collect_trajectories_parallel(
+            pool,
+            policy_state_dict,
+            batch_size,
+            seed_start,
+            episode_seeds=episode_seeds,
+        )
 
     # Initialise per-trajectory diagnostics
     losses = []
     episode_lengths = []
     undiscounted_returns = []
     discounted_returns = []
+    final_abs_errors = []
+    mean_entropies = []
 
     # Recompute log pi_theta(a_t | s_t) with autograd and accumulate gradients
     for trajectory in trajectories:
+        states = torch.tensor(np.array(trajectory["states"]), dtype=torch.float32)
+        actions = torch.tensor(np.array(trajectory["actions"]), dtype=torch.long)
+
+        logits = policy.forward(states)
+        distribution = Categorical(logits=logits)
+        log_probs = distribution.log_prob(actions).sum(dim=-1)
+
+        with torch.no_grad():
+            mean_entropies.append(distribution.entropy().sum(dim=-1).mean().item())
+
+        returns_list = compute_returns(trajectory["rewards"], gamma)
+        returns = torch.tensor(returns_list, dtype=log_probs.dtype, device=log_probs.device)
+        discount_weights = compute_temporal_discount_weights(
+            len(trajectory["rewards"]),
+            gamma,
+            discount_policy_gradient=discount_policy_gradient,
+            dtype=log_probs.dtype,
+            device=log_probs.device,
+        )
+
         # Recompute the REINFORCE loss for this trajectory
-        loss = compute_trajectory_loss(policy, trajectory, gamma)
+        loss = compute_policy_loss(log_probs, returns, discount_weights=discount_weights)
 
         # Average trajectory losses by backpropagating loss / N for each trajectory
         (loss / len(trajectories)).backward()
@@ -165,10 +350,11 @@ def train_batch(pool, policy: PolicyNetwork, optimiser, gamma: float, batch_size
         # Record diagnostics
         losses.append(loss.item())
         episode_lengths.append(trajectory["episode_length"])
-        undiscounted_returns.append(sum(trajectory["rewards"]))
-        discounted_returns.append(compute_returns(trajectory["rewards"], gamma)[0])
+        undiscounted_returns.append(float(sum(trajectory["rewards"])))
+        discounted_returns.append(float(returns_list[0]))
+        final_abs_errors.append(_final_abs_angle_error(trajectory))
 
-    # Gradient norm after all trajectory gradients have been accumulated
+    # Gradient norm measured before optimiser.step() (no gradient clipping)
     gradient_norm_squared = 0.0
 
     for parameter in policy.parameters():
@@ -178,14 +364,29 @@ def train_batch(pool, policy: PolicyNetwork, optimiser, gamma: float, batch_size
     # Update policy parameters
     optimiser.step()
 
-    # Debug outputs
+    num_episodes = len(trajectories)
+    discounted_arr = np.asarray(discounted_returns, dtype=np.float64)
+    undiscounted_arr = np.asarray(undiscounted_returns, dtype=np.float64)
+    error_arr = np.asarray(final_abs_errors, dtype=np.float64)
+    valid_errors = error_arr[np.isfinite(error_arr)]
+    success_rate = float(np.mean(valid_errors <= success_threshold)) if len(valid_errors) > 0 else float("nan")
+
+    # Debug and training diagnostics
     return {
-        "num_episodes": len(trajectories),
+        "num_episodes": num_episodes,
+        "num_transitions": int(sum(episode_lengths)),
         "episode_lengths": episode_lengths,
-        "mean_loss": sum(losses) / len(trajectories),
-        "mean_undiscounted_return": sum(undiscounted_returns) / len(trajectories),
-        "mean_discounted_return": sum(discounted_returns) / len(trajectories),
-        "min_discounted_return": min(discounted_returns),
-        "max_discounted_return": max(discounted_returns),
-        "gradient_norm": gradient_norm_squared ** 0.5,
+        "mean_loss": float(sum(losses) / num_episodes),
+        "mean_undiscounted_return": float(np.mean(undiscounted_arr)),
+        "std_undiscounted_return": float(np.std(undiscounted_arr)),
+        "mean_discounted_return": float(np.mean(discounted_arr)),
+        "std_discounted_return": float(np.std(discounted_arr)),
+        "min_discounted_return": float(np.min(discounted_arr)),
+        "max_discounted_return": float(np.max(discounted_arr)),
+        "final_abs_angle_errors": final_abs_errors,
+        "mean_final_abs_angle_error": float(np.mean(valid_errors)) if len(valid_errors) > 0 else float("nan"),
+        "training_success_rate": success_rate,
+        "policy_entropy": float(sum(mean_entropies) / num_episodes),
+        "gradient_norm": float(gradient_norm_squared ** 0.5),
+        "discount_policy_gradient": discount_policy_gradient,
     }
