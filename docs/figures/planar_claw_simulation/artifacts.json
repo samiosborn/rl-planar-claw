@@ -1,0 +1,36 @@
+{
+  "schema": "tactile-hub-artifact-pointer",
+  "schema_version": 1,
+  "repository": "samiosborn/rl-planar-claw",
+  "repo_type": "model",
+  "source_repository": "samiosborn/rl-planar-claw",
+  "provenance": "README.md",
+  "generator_revision": null,
+  "regeneration_command": null,
+  "files": [
+    {
+      "path": "planar_claw_policy_sequence.png",
+      "hub_path": "experimental/evidence/planar_claw_simulation_2026-12-08_v1/planar_claw_policy_sequence.png",
+      "revision": "f3d4fd99618d128492eab7132deff321f947d6e8",
+      "sha256": "b4f90a0dbdc22e1332c9d9606bdcf3fa52480ae7f77f24f29622a22d0279a38a",
+      "size_bytes": 121863,
+      "description": "Four PyBullet frames showing a trained PPO policy rotating a cube with a two-finger planar claw."
+    },
+    {
+      "path": "provenance.json",
+      "hub_path": "experimental/evidence/planar_claw_simulation_2026-12-08_v1/provenance.json",
+      "revision": "f3d4fd99618d128492eab7132deff321f947d6e8",
+      "sha256": "3a8863ca2505491c67320845584c2aca37c4506404cf6d50c1aa5406f2168715",
+      "size_bytes": 2449,
+      "description": "Inspection evidence, provenance and limitations."
+    },
+    {
+      "path": "bundle-manifest.json",
+      "hub_path": "experimental/evidence/planar_claw_simulation_2026-12-08_v1/bundle-manifest.json",
+      "revision": "f3d4fd99618d128492eab7132deff321f947d6e8",
+      "sha256": "01ca7950510238745e5d5f3d89a5ca9abd2ea3637e43c7591b9c687cc2a528dd",
+      "size_bytes": 517,
+      "description": "Checksums and sizes for the archived bundle."
+    }
+  ]
+}

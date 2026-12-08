@@ -83,3 +83,4 @@ Run `hub_artifacts fetch` on the relevant `artifacts.json`.
 | Pointer | Hub folder | Revision |
 |---|---|---|
 | `docs/figures/reinforce_trajectories/artifacts.json` | `experimental/evidence/reinforce_trajectories_2026-12-08_v1/` | `0a68d7b25c13fef85a545d2fd232991459a8a0ce` |
+| `docs/figures/planar_claw_simulation/artifacts.json` | `experimental/evidence/planar_claw_simulation_2026-12-08_v1/` | `f3d4fd99618d128492eab7132deff321f947d6e8` |
