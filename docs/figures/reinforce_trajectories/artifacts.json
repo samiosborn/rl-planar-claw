@@ -1,0 +1,37 @@
+{
+  "schema": "tactile-hub-artifact-pointer",
+  "schema_version": 1,
+  "repository": "samiosborn/rl-planar-claw",
+  "repo_type": "model",
+  "source_repository": "samiosborn/rl-planar-claw",
+  "provenance": "docs/figures/reinforce_trajectories/README.md",
+  "generator_revision": null,
+  "generator_revision_inferred": "7f3c8d13cd659d529490c2754e01b3819ad7abf3",
+  "regeneration_command": null,
+  "files": [
+    {
+      "path": "bundle-manifest.json",
+      "hub_path": "experimental/evidence/reinforce_trajectories_2026-12-08_v1/bundle-manifest.json",
+      "revision": "0a68d7b25c13fef85a545d2fd232991459a8a0ce",
+      "sha256": "e10639d75deb6b6c2cac4bfad71090d976daf3b74c14a87abacd61a40a80429e",
+      "size_bytes": 518,
+      "description": "SHA-256 and size of every other file in the bundle."
+    },
+    {
+      "path": "provenance.json",
+      "hub_path": "experimental/evidence/reinforce_trajectories_2026-12-08_v1/provenance.json",
+      "revision": "0a68d7b25c13fef85a545d2fd232991459a8a0ce",
+      "sha256": "fc7fa90df88f10790e12c8f9d942b8c396f88a93db83dd305693ea9832b8a7cc",
+      "size_bytes": 3301,
+      "description": "Verified and unknown provenance, interpretation, limitations and verification-claim status."
+    },
+    {
+      "path": "reinforce_trajectories.png",
+      "hub_path": "experimental/evidence/reinforce_trajectories_2026-12-08_v1/reinforce_trajectories.png",
+      "revision": "0a68d7b25c13fef85a545d2fd232991459a8a0ce",
+      "sha256": "76c7f547583d95b76c704f70626cab243e058983e4e847c59e1dbb83b059526c",
+      "size_bytes": 291013,
+      "description": "Sampled REINFORCE trajectories of the planar two-finger claw at several training checkpoints (qualitative; not a success-rate evaluation). Original bytes from commit 1e0c379."
+    }
+  ]
+}
