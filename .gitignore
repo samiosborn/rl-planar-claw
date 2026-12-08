@@ -15,7 +15,7 @@ __pycache__/
 .vscode/
 
 # Training checkpoints
-checkpoints/
+/checkpoints/
 
 # Generated research outputs (archived on the private Hugging Face Hub; see docs/artifacts.md).
 # Already-tracked historical files (out/visualisations/reinforce_trajectories.png) stay tracked.

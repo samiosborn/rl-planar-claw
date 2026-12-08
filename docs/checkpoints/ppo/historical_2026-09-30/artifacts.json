@@ -1,0 +1,125 @@
+{
+  "schema": "tactile-hub-artifact-pointer",
+  "schema_version": 1,
+  "repository": "samiosborn/rl-planar-claw",
+  "repo_type": "model",
+  "source_repository": "samiosborn/rl-planar-claw",
+  "provenance": "docs/checkpoints/ppo/historical_2026-09-30/README.md",
+  "generator_revision": null,
+  "generator_revision_inferred": "402a472",
+  "regeneration_command": null,
+  "files": [
+    {
+      "path": "bundle-manifest.json",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/bundle-manifest.json",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "422ed001aa0debc1a7a987dc36c03ed2da64d0296876e52ac7236ef35540d12e",
+      "size_bytes": 2138,
+      "description": "SHA-256 and size of every other file in the bundle."
+    },
+    {
+      "path": "2026-09-30_092501_update_200.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_092501_update_200.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "92067f4df3e1aaa4bf5866c63c16f261c8a35ec5ef7194075c560bedf536553e",
+      "size_bytes": 56545,
+      "description": "Historical PPO checkpoint at update 200 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_092633_update_400.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_092633_update_400.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "cb25b05e74d018a86d69a8a02ea35793a7d0a5dee599f467f43d3324e7492c42",
+      "size_bytes": 56545,
+      "description": "Historical PPO checkpoint at update 400 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_092814_update_600.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_092814_update_600.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "bc354adf3779b3084d3ef40fa4434d98f0d57e5237878d541450afdade68c659",
+      "size_bytes": 56545,
+      "description": "Historical PPO checkpoint at update 600 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_093005_update_800.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_093005_update_800.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "ea2dcf75efc3efb215ac5e60904fff5c5b75d720b20d93fa967f74f636dbc8ad",
+      "size_bytes": 56545,
+      "description": "Historical PPO checkpoint at update 800 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_093158_update_1000.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_093158_update_1000.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "fcf546750c344c8c9ea35e9345e8214e2ba55f5bd7a231b390a31a5252e68695",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 1000 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_093358_update_1200.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_093358_update_1200.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "783acdf7086570736350009577133c6cdb3c7dce6bcb4c30f513f23daadbb483",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 1200 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_093555_update_1400.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_093555_update_1400.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "9897bdf9dbb1d12e1565be921cf8d4e3c9a44a479d9ddf45859f268771347b02",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 1400 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_093751_update_1600.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_093751_update_1600.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "ea99ae9f1fd9235d285d85b47c181f874b49df95edbbe3df74a90550e68447f6",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 1600 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_093955_update_1800.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_093955_update_1800.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "1bfe276855edb98f2dbbd9d116c86b14900764c40700bf3a44a2162e669f418c",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 1800 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_094208_update_2000.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_094208_update_2000.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "677a310dfc0b1c704ac6d139426ff5811ba2a4eef483e086d796d0621a8165eb",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 2000 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_094427_update_2200.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_094427_update_2200.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "bdec2137a6501ad6fbc0d69add242668ccd6f57b0d973c820d46fbe629a5b74a",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 2200 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "2026-09-30_094650_update_2400.pt",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/2026-09-30_094650_update_2400.pt",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "04c1b01a2a5e659253057b87d26d5c51ea126b0ee0cfd6f243a8668fbf6061ea",
+      "size_bytes": 56583,
+      "description": "Historical PPO checkpoint at update 2400 (policy, value, and Adam optimiser state dicts)."
+    },
+    {
+      "path": "provenance.json",
+      "hub_path": "model-checkpoints/ppo/historical_2026-09-30/provenance.json",
+      "revision": "663ab203d0a621e48a7f82054ebf5539e3969ebe",
+      "sha256": "aa4b79baa957256db67290a06a398f558a41e47efe77dd60bec01ecc3ba43991",
+      "size_bytes": 3260,
+      "description": "Verified, inferred, and unknown provenance for the historical 2026-09-30 PPO checkpoints."
+    }
+  ]
+}

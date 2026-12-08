@@ -83,3 +83,4 @@ Run `hub_artifacts fetch` on the relevant `artifacts.json`.
 | Pointer | Hub folder | Revision |
 |---|---|---|
 | `docs/figures/reinforce_trajectories/artifacts.json` | `experimental/evidence/reinforce_trajectories_2026-12-08_v1/` | `0a68d7b25c13fef85a545d2fd232991459a8a0ce` |
+| `docs/checkpoints/ppo/historical_2026-09-30/artifacts.json` | `model-checkpoints/ppo/historical_2026-09-30/` | `663ab203d0a621e48a7f82054ebf5539e3969ebe` |
