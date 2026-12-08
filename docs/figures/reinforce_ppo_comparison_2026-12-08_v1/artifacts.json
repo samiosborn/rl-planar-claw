@@ -1,0 +1,108 @@
+{
+  "schema": "tactile-hub-artifact-pointer",
+  "schema_version": 1,
+  "repository": "samiosborn/rl-planar-claw",
+  "repo_type": "model",
+  "source_repository": "samiosborn/rl-planar-claw",
+  "provenance": "docs/figures/reinforce_ppo_comparison_2026-12-08_v1/README.md",
+  "generator_revision": "87e472eba4830c79a8e912403b843d42b9da8dd2",
+  "regeneration_command": "uv run python -m scripts.generate_reinforce_ppo_comparison --reinforce-dir out/reinforce/2026-12-08_reinforce_discounted_seed42_9p6m --ppo-dir checkpoints/ppo --out-dir out/reinforce/2026-12-08_reinforce_discounted_seed42_9p6m/analysis --eval-seed 10000 --num-stochastic 25 --success-threshold 0.05 --sustained-steps 10",
+  "files": [
+    {
+      "path": "bundle-manifest.json",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/bundle-manifest.json",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "fffc2bb26c2c7187c8d0501dd185f758ed28564679eeb7c6e06cd2936926f58f",
+      "size_bytes": 1856,
+      "description": "SHA-256 and size of every other file in the bundle."
+    },
+    {
+      "path": "comparison_summary.json",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/comparison_summary.json",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "ecd492d1f7619b148c2cf2a65604f8f987bcd159f4b4f2d1f161febfcffc7af8",
+      "size_bytes": 5358,
+      "description": "Archived artefact: comparison_summary.json"
+    },
+    {
+      "path": "ppo_evaluation_matched.csv",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/ppo_evaluation_matched.csv",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "469e200f73cadaef0dc8332b5a92a750bd5cd554e3094bdda9744a7048992559",
+      "size_bytes": 4707,
+      "description": "Archived artefact: ppo_evaluation_matched.csv"
+    },
+    {
+      "path": "ppo_vs_reinforce_comparison.pdf",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/ppo_vs_reinforce_comparison.pdf",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "b2629cc00030162d0ecdb92cac1beb851ba2fc70243276a5a06966f6f552e869",
+      "size_bytes": 26854,
+      "description": "Archived artefact: ppo_vs_reinforce_comparison.pdf"
+    },
+    {
+      "path": "ppo_vs_reinforce_final_sequence.png",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/ppo_vs_reinforce_final_sequence.png",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "4739f4f9cc425278eb210901a1e52ae2ab9f0074830c0a40a25d1763007ac287",
+      "size_bytes": 143647,
+      "description": "Archived artefact: ppo_vs_reinforce_final_sequence.png"
+    },
+    {
+      "path": "ppo_vs_reinforce_trajectories.pdf",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/ppo_vs_reinforce_trajectories.pdf",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "00ae55301178282c0d5757f36cd8803aab3e391b9b2aa2a0f95869cc21e00c6d",
+      "size_bytes": 17060,
+      "description": "Archived artefact: ppo_vs_reinforce_trajectories.pdf"
+    },
+    {
+      "path": "provenance.json",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/provenance.json",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "85d7cc527d84e6a45bcd7d60b42ae3bc82cfa0cc1742d8d0b11e633ee0efe334",
+      "size_bytes": 1353,
+      "description": "Archived artefact: provenance.json"
+    },
+    {
+      "path": "reinforce_evaluation.csv",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/reinforce_evaluation.csv",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "8d4df26b2f71dc16e127a3142e1321146859d947b96ff19c4e0d71f8c733bed6",
+      "size_bytes": 5064,
+      "description": "Archived artefact: reinforce_evaluation.csv"
+    },
+    {
+      "path": "reinforce_policy_sequence.png",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/reinforce_policy_sequence.png",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "7787065e9cdf212245fe30a7245b6c694f823803eb08da479a2eb928af1b6212",
+      "size_bytes": 74610,
+      "description": "Archived artefact: reinforce_policy_sequence.png"
+    },
+    {
+      "path": "reinforce_training_curves.pdf",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/reinforce_training_curves.pdf",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "1428eaf917fe968e8e210857a37e6fbd4d3135555d11d93029d12fa942ad9067",
+      "size_bytes": 97521,
+      "description": "Archived artefact: reinforce_training_curves.pdf"
+    },
+    {
+      "path": "reinforce_trajectories.pdf",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/reinforce_trajectories.pdf",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "5f43c18d114c0dd7522293ccd358295fae15168fef26662b2dbf9bee844bf217",
+      "size_bytes": 15547,
+      "description": "Archived artefact: reinforce_trajectories.pdf"
+    },
+    {
+      "path": "representative_trajectories.json",
+      "hub_path": "experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/representative_trajectories.json",
+      "revision": "e91b4fcb4ccff207c62d3eb233732fed2df84dba",
+      "sha256": "33ce97e2a2a789c0b0268691dcc908878cdedeca8729af96c9714d5b16b73da0",
+      "size_bytes": 49468,
+      "description": "Archived artefact: representative_trajectories.json"
+    }
+  ]
+}

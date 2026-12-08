@@ -1,0 +1,156 @@
+{
+  "schema": "tactile-hub-artifact-pointer",
+  "schema_version": 1,
+  "repository": "samiosborn/rl-planar-claw",
+  "repo_type": "model",
+  "source_repository": "samiosborn/rl-planar-claw",
+  "provenance": "docs/checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/README.md",
+  "generator_revision": "87e472eba4830c79a8e912403b843d42b9da8dd2",
+  "regeneration_command": "uv run python -m scripts.train_reinforce --seed 42 --episodes 48000 --updates 2400 --num-trajectories 20 --num-workers 8 --gamma 0.99 --learning-rate 0.001 --discount-policy-gradient --checkpoint-interval 200 --eval-interval 200 --eval-seed 10000 --eval-episodes 25 --success-threshold 0.05 --log-interval 200 --output-dir out/reinforce/2026-12-08_reinforce_discounted_seed42_9p6m",
+  "files": [
+    {
+      "path": "bundle-manifest.json",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/bundle-manifest.json",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "e964e807d648586654aae5cd2ef86d9654c8e0e8bcb0326c6f8fe36e7ed6e5de",
+      "size_bytes": 2759,
+      "description": "SHA-256 and size of every other file in the bundle."
+    },
+    {
+      "path": "2026-12-08_151222_update_0.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_151222_update_0.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "56e18d9fec31fe0ff2db6f1cb35ab073900de234d193564e5123addd69bf703d",
+      "size_bytes": 19306,
+      "description": "Archived artefact: 2026-12-08_151222_update_0.pt"
+    },
+    {
+      "path": "2026-12-08_151355_update_200.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_151355_update_200.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "e7cb2089537b83728068ce4815a3f299b22d2b28ae877b4ed7f2f89f7073b872",
+      "size_bytes": 42131,
+      "description": "Archived artefact: 2026-12-08_151355_update_200.pt"
+    },
+    {
+      "path": "2026-12-08_151528_update_400.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_151528_update_400.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "644edb06c27c096deb90db2f8c10735071ed5597a837ba05ed1b994957ab5576",
+      "size_bytes": 42131,
+      "description": "Archived artefact: 2026-12-08_151528_update_400.pt"
+    },
+    {
+      "path": "2026-12-08_151700_update_600.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_151700_update_600.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "03962000f4b5de7742b745fc6f64c2f54d83ff7ac5be3ff1f243d1692ff3c02c",
+      "size_bytes": 42131,
+      "description": "Archived artefact: 2026-12-08_151700_update_600.pt"
+    },
+    {
+      "path": "2026-12-08_151831_update_800.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_151831_update_800.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "d185b45ba2a59e9ec2ee5b0f3589e1c58668205aa0623746f7d9487a70a45c68",
+      "size_bytes": 42131,
+      "description": "Archived artefact: 2026-12-08_151831_update_800.pt"
+    },
+    {
+      "path": "2026-12-08_152004_update_1000.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_152004_update_1000.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "2d9811e1b82f7a088c8a0e58c1f27cd29333d5aacb2b4ff0804c6a1d73c532dd",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_152004_update_1000.pt"
+    },
+    {
+      "path": "2026-12-08_152138_update_1200.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_152138_update_1200.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "4251ddd812b6de55e3ca111943c99bddc21a339dafd1926d48e213df5e3c5700",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_152138_update_1200.pt"
+    },
+    {
+      "path": "2026-12-08_152313_update_1400.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_152313_update_1400.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "479c6a139c979a0212571077c8accc68d5d2c7fff1a5c4041caf72b9204e8381",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_152313_update_1400.pt"
+    },
+    {
+      "path": "2026-12-08_152452_update_1600.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_152452_update_1600.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "1f08a2006f8e16a2ac76b2eef9727c0b9b220d138b47573f20c5a2ea77b7969b",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_152452_update_1600.pt"
+    },
+    {
+      "path": "2026-12-08_152629_update_1800.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_152629_update_1800.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "dbe86709d6c93ee1c1a2d871b0b49f3e5b0e9772e76557d4ca805dc593ef3d58",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_152629_update_1800.pt"
+    },
+    {
+      "path": "2026-12-08_152807_update_2000.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_152807_update_2000.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "79740b7b85a16ce27971d7de5949823d46ae01fe6bd230f7c834f17c402ee8d7",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_152807_update_2000.pt"
+    },
+    {
+      "path": "2026-12-08_152947_update_2200.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_152947_update_2200.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "9ad97076c7c04ba35c672bb229d8c97657dfc118ec1cc82fc3d789fb7efed2fa",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_152947_update_2200.pt"
+    },
+    {
+      "path": "2026-12-08_153137_update_2400.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/2026-12-08_153137_update_2400.pt",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "eddb0e81d55dc2ae43941e4c0438ccc2423b266baf6258da4c1b922a319610ae",
+      "size_bytes": 42154,
+      "description": "Archived artefact: 2026-12-08_153137_update_2400.pt"
+    },
+    {
+      "path": "config.json",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/config.json",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "31742953dc232d99fd2110f7172b838ea2f45a8e1f60a3fb9ec8fde07c67c41b",
+      "size_bytes": 910,
+      "description": "Archived artefact: config.json"
+    },
+    {
+      "path": "eval_metrics.jsonl",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/eval_metrics.jsonl",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "7d777a843f8409064f854868a5f3fddb836cab69cf8e24a6cbd5a8cf490ab371",
+      "size_bytes": 151736,
+      "description": "Archived artefact: eval_metrics.jsonl"
+    },
+    {
+      "path": "provenance.json",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/provenance.json",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "97b929a1ed5d9dc37d4d5a3aaa13466f1ed0f7397d13fe9fcf9aad1efe18f19f",
+      "size_bytes": 1584,
+      "description": "Archived artefact: provenance.json"
+    },
+    {
+      "path": "train_metrics.csv",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/train_metrics.csv",
+      "revision": "2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5",
+      "sha256": "08299562de3f7c0a6ca9e98543bd73044eb94bcbd692dbe09338cd538edb8df1",
+      "size_bytes": 595594,
+      "description": "Archived artefact: train_metrics.csv"
+    }
+  ]
+}
