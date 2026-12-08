@@ -16,3 +16,11 @@ __pycache__/
 
 # Training checkpoints
 checkpoints/
+
+# Generated research outputs (archived on the private Hugging Face Hub; see docs/artifacts.md).
+# Already-tracked historical files (out/visualisations/reinforce_trajectories.png) stay tracked.
+out/
+/trajectory_checkpoints.png
+
+# Hub artifact staging, restoration and fresh-cache verification
+artifacts-cache/
