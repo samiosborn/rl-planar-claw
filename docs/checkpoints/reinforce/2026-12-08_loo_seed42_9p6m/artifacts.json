@@ -1,0 +1,204 @@
+{
+  "schema": "tactile-hub-artifact-pointer",
+  "schema_version": 1,
+  "repository": "samiosborn/rl-planar-claw",
+  "repo_type": "model",
+  "source_repository": "samiosborn/rl-planar-claw",
+  "provenance": "docs/checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/README.md",
+  "generator_revision": "8f4347a88acaa84521f093fd529b1ec444bb8555",
+  "regeneration_command": "uv run python -m scripts.train_reinforce --seed 42 --episodes 48000 --updates 2400 --num-trajectories 20 --num-workers 8 --gamma 0.99 --learning-rate 0.001 --discount-policy-gradient --reward-offset 0.0 --baseline-mode leave_one_out_timestep --resume-checkpoint out/reinforce/pilots_2026-12-08/pilot_D_loo_baseline/checkpoints/2026-12-08_163049_update_500.pt --checkpoint-interval 200 --eval-interval 200 --eval-seed 10000 --eval-episodes 25 --success-threshold 0.05 --log-interval 200 --output-dir out/reinforce/2026-12-08_reinforce_loo_seed42_9p6m",
+  "files": [
+    {
+      "path": "bundle-manifest.json",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/bundle-manifest.json",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "ee919d4c380663fe8b57ed6cccbb12d83f0b5f1626075607c5bfa85f0911f3ad",
+      "size_bytes": 3618,
+      "description": "SHA-256 and size of every other file in the bundle."
+    },
+    {
+      "path": "2026-12-08_162640_update_0.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_162640_update_0.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "cc78fe7167ffe7c95f642d5d965dcedb5ff789e64164ba83086852d63fbd61d1",
+      "size_bytes": 19498,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_162640_update_0.pt"
+    },
+    {
+      "path": "2026-12-08_162728_update_100.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_162728_update_100.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "4e14aeac4131a020b7996ce85c59cc9d4e069505d6b81762358c636af6d240d9",
+      "size_bytes": 42323,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_162728_update_100.pt"
+    },
+    {
+      "path": "2026-12-08_162817_update_200.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_162817_update_200.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "483c26ef2845c8af50703372f0644ad3e88ee569517841544442fe7c4fc19436",
+      "size_bytes": 42323,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_162817_update_200.pt"
+    },
+    {
+      "path": "2026-12-08_162907_update_300.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_162907_update_300.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "ac57241dc1b7fca4cd59d12cd93dcc48dd4e30031e6da95fed41e730a3858e98",
+      "size_bytes": 42323,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_162907_update_300.pt"
+    },
+    {
+      "path": "2026-12-08_162957_update_400.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_162957_update_400.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "b2563652192917ba44704c12225fe8fbd0c1c8512633dfcc161f847dee827113",
+      "size_bytes": 42323,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_162957_update_400.pt"
+    },
+    {
+      "path": "2026-12-08_163049_update_500.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_163049_update_500.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "c3fb5202524248057dd9e1fb673d5fabb6e2fe8aa0d5c93acc898c0d24761a11",
+      "size_bytes": 42323,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_163049_update_500.pt"
+    },
+    {
+      "path": "2026-12-08_163736_update_600.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_163736_update_600.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "c116d0a781a4030065299ac5193d5bcb99a8f6961515b03b7f5d857e6b450808",
+      "size_bytes": 42323,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_163736_update_600.pt"
+    },
+    {
+      "path": "2026-12-08_163917_update_800.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_163917_update_800.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "a98dbac64f822f6fc4c5cab141580c5933fd603514f5f4ffcb84666d49e00a23",
+      "size_bytes": 42323,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_163917_update_800.pt"
+    },
+    {
+      "path": "2026-12-08_164058_update_1000.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_164058_update_1000.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "7731183828ed3adb875c6f26772790af2ae46adcdb7366dd361654d456807412",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_164058_update_1000.pt"
+    },
+    {
+      "path": "2026-12-08_164237_update_1200.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_164237_update_1200.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "117a7ab55452bd9c126411c83c29a1eb34e2b71d847c2802819a6edb8c9f98c4",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_164237_update_1200.pt"
+    },
+    {
+      "path": "2026-12-08_164412_update_1400.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_164412_update_1400.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "caded79ebef3348b5511214c6654e0ad5b5954d33da31a2adbf52816c98c59eb",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_164412_update_1400.pt"
+    },
+    {
+      "path": "2026-12-08_164559_update_1600.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_164559_update_1600.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "a6b9c8d02856cc64c315045fd3cd012c963c4229496bb59f6f93d51f295460a4",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_164559_update_1600.pt"
+    },
+    {
+      "path": "2026-12-08_164759_update_1800.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_164759_update_1800.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "093fd79462c95e47e48b85510d7e5e1b6376b0dd8e21f3e40f4067ad27a2453e",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_164759_update_1800.pt"
+    },
+    {
+      "path": "2026-12-08_165011_update_2000.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_165011_update_2000.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "540d36a4e661b7a9a212ac07541135f8d36e813cf32796e6c108a3466b169094",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_165011_update_2000.pt"
+    },
+    {
+      "path": "2026-12-08_165231_update_2200.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_165231_update_2200.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "29b328367efdfad30c62e0db4cba2d85fd86651b80a3b67a916ef9aa3ace9e65",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_165231_update_2200.pt"
+    },
+    {
+      "path": "2026-12-08_165456_update_2400.pt",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/2026-12-08_165456_update_2400.pt",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "f0602ae29dc284520de9426a1168a6bb3c4af94a28ac77878036600758ac6ff9",
+      "size_bytes": 42346,
+      "description": "LOO-REINFORCE 9.6M artefact: 2026-12-08_165456_update_2400.pt"
+    },
+    {
+      "path": "config.json",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/config.json",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "d9f39770938625b803fffe1e3736c34257b3b468b2f344897093eb6bb5f23350",
+      "size_bytes": 1130,
+      "description": "LOO-REINFORCE 9.6M artefact: config.json"
+    },
+    {
+      "path": "eval_metrics.jsonl",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/eval_metrics.jsonl",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "9df1c9ae4a8e579cdec7e23cfc0783680f42b6d9ea525e095552c7dc670671bd",
+      "size_bytes": 116373,
+      "description": "LOO-REINFORCE 9.6M artefact: eval_metrics.jsonl"
+    },
+    {
+      "path": "provenance.json",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/provenance.json",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "1772e58f786ad3b4732aa9e31713155d0d0057eebdd046668e6ac7ca3085c3e7",
+      "size_bytes": 629,
+      "description": "LOO-REINFORCE 9.6M artefact: provenance.json"
+    },
+    {
+      "path": "reinforce_loo_evaluation.csv",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/reinforce_loo_evaluation.csv",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "554571b5433d02c84bc0ae9c08f346d2f846b24dfa6e8491920e3b3b4545ca0f",
+      "size_bytes": 3902,
+      "description": "LOO-REINFORCE 9.6M artefact: reinforce_loo_evaluation.csv"
+    },
+    {
+      "path": "three_way_comparison.pdf",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/three_way_comparison.pdf",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "ef22d044d1b7c921e9140b4a8a07bd6d2bdfecebe43cf66c6a9680f79d0b0bfd",
+      "size_bytes": 27857,
+      "description": "LOO-REINFORCE 9.6M artefact: three_way_comparison.pdf"
+    },
+    {
+      "path": "three_way_summary.json",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/three_way_summary.json",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "08b8853a9895ed6accea15e79e4c825d75a9ee75482b540f2548103423e8ed6f",
+      "size_bytes": 35484,
+      "description": "LOO-REINFORCE 9.6M artefact: three_way_summary.json"
+    },
+    {
+      "path": "train_metrics.csv",
+      "hub_path": "model-checkpoints/reinforce/2026-12-08_loo_seed42_9p6m/train_metrics.csv",
+      "revision": "63767d1bcfe71cd7ece4e39666afcd6f2990d4fe",
+      "sha256": "755d8d79be334a764e707849721c0903038b8c43d4e424dcc4b59ebfdf1c111c",
+      "size_bytes": 476631,
+      "description": "LOO-REINFORCE 9.6M artefact: train_metrics.csv"
+    }
+  ]
+}

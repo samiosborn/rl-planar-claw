@@ -67,6 +67,7 @@ class ReinforceTrainingConfig:
     reward_offset: float = REINFORCE_CONFIG.REWARD_OFFSET
     baseline_mode: str = REINFORCE_CONFIG.BASELINE_MODE
     init_checkpoint: Path | None = None
+    resume_checkpoint: Path | None = None
     checkpoint_interval: int = REINFORCE_CONFIG.CHECKPOINT_INTERVAL_UPDATES
     eval_interval: int = REINFORCE_CONFIG.EVALUATION_INTERVAL_UPDATES
     log_interval: int = REINFORCE_CONFIG.PRINT_INTERVAL_UPDATES
@@ -142,6 +143,7 @@ class ReinforceTrainingConfig:
         resolved = asdict(self)
         resolved["output_dir"] = str(output_dir)
         resolved["init_checkpoint"] = str(self.init_checkpoint) if self.init_checkpoint is not None else None
+        resolved["resume_checkpoint"] = str(self.resume_checkpoint) if self.resume_checkpoint is not None else None
         resolved["episode_horizon"] = SIM_CONFIG.MAX_EPISODE_STEPS
         resolved["requested_episodes"] = self.num_episodes
         resolved["requested_updates"] = self.num_updates
@@ -174,6 +176,7 @@ def parse_args(argv: list[str] | None = None) -> ReinforceTrainingConfig:
         default=REINFORCE_CONFIG.BASELINE_MODE,
     )
     parser.add_argument("--init-checkpoint", type=Path, default=None)
+    parser.add_argument("--resume-checkpoint", type=Path, default=None)
     parser.add_argument("--checkpoint-interval", type=int, default=REINFORCE_CONFIG.CHECKPOINT_INTERVAL_UPDATES)
     parser.add_argument("--eval-interval", type=int, default=REINFORCE_CONFIG.EVALUATION_INTERVAL_UPDATES)
     parser.add_argument("--log-interval", type=int, default=REINFORCE_CONFIG.PRINT_INTERVAL_UPDATES)
@@ -196,10 +199,26 @@ def run_training(cfg: ReinforceTrainingConfig) -> dict:
     # Deterministic initialisation of policy and main-process RNGs
     seed_everything(cfg.seed)
     policy = PolicyNetwork()
-    if cfg.init_checkpoint is not None:
+    optimiser = torch.optim.Adam(policy.parameters(), lr=cfg.learning_rate)
+
+    episodes_completed = 0
+    transitions_completed = 0
+    completed_updates = 0
+
+    if cfg.resume_checkpoint is not None:
+        resume_ckpt = torch.load(cfg.resume_checkpoint, map_location="cpu", weights_only=True)
+        policy.load_state_dict(resume_ckpt["policy_state_dict"])
+        optimiser.load_state_dict(resume_ckpt["optimiser_state_dict"])
+        completed_updates = int(resume_ckpt["update"])
+        episodes_completed = int(resume_ckpt["episodes_sampled"])
+        transitions_completed = int(
+            resume_ckpt.get("transitions_sampled", episodes_completed * SIM_CONFIG.MAX_EPISODE_STEPS)
+        )
+        if "rng_states" in resume_ckpt and "torch_rng_state" in resume_ckpt["rng_states"]:
+            torch.set_rng_state(resume_ckpt["rng_states"]["torch_rng_state"])
+    elif cfg.init_checkpoint is not None:
         init_ckpt = torch.load(cfg.init_checkpoint, map_location="cpu", weights_only=True)
         policy.load_state_dict(init_ckpt["policy_state_dict"])
-    optimiser = torch.optim.Adam(policy.parameters(), lr=cfg.learning_rate)
 
     # Save resolved configuration and provenance
     config_payload = {
@@ -212,9 +231,6 @@ def run_training(cfg: ReinforceTrainingConfig) -> dict:
     eval_jsonl_path = output_dir / "eval_metrics.jsonl"
 
     target_episodes = resolved["resolved_episodes"]
-    episodes_completed = 0
-    transitions_completed = 0
-    completed_updates = 0
     saved_checkpoints: list[Path] = []
     eval_records: list[dict] = []
     train_rows: list[dict] = []
