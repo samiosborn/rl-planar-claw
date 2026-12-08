@@ -84,7 +84,7 @@ CUBE_JOINT_ANGLE = "cube_joint_x"
 CUBE_JOINTS = (CUBE_JOINT_Y, CUBE_JOINT_Z, CUBE_JOINT_ANGLE)
 
 # Cube box size
-CUBE_SIZE = (0.02, 0.09, 0.09)
+CUBE_SIZE = (0.02, 0.08, 0.09)
 
 # Initial cube pose, resting on the floor
 CUBE_INITIAL_Y = 0.0
