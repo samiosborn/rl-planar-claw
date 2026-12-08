@@ -22,6 +22,12 @@ GAMMA = 0.99
 # False: historical estimator without leading gamma^t (still uses discounted returns-to-go G_t)
 DISCOUNT_POLICY_GRADIENT = True
 
+# Constant offset added to training rewards only (0.0 preserves original rewards)
+REWARD_OFFSET = 0.0
+
+# Monte Carlo baseline mode: "none" or "leave_one_out_timestep"
+BASELINE_MODE = "none"
+
 # Learning rate
 LEARNING_RATE = 1e-3
 

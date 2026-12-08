@@ -14,7 +14,12 @@ import torch
 
 import config.reinforce as REINFORCE_CONFIG
 import config.simulation as SIM_CONFIG
-from src.algorithms.reinforce import PolicyNetwork, sample_action, train_batch
+from src.algorithms.reinforce import (
+    SUPPORTED_BASELINE_MODES,
+    PolicyNetwork,
+    sample_action,
+    train_batch,
+)
 from src.checkpoint import (
     collect_provenance_metadata,
     save_reinforce_checkpoint,
@@ -59,6 +64,9 @@ class ReinforceTrainingConfig:
     learning_rate: float = REINFORCE_CONFIG.LEARNING_RATE
     gamma: float = REINFORCE_CONFIG.GAMMA
     discount_policy_gradient: bool = REINFORCE_CONFIG.DISCOUNT_POLICY_GRADIENT
+    reward_offset: float = REINFORCE_CONFIG.REWARD_OFFSET
+    baseline_mode: str = REINFORCE_CONFIG.BASELINE_MODE
+    init_checkpoint: Path | None = None
     checkpoint_interval: int = REINFORCE_CONFIG.CHECKPOINT_INTERVAL_UPDATES
     eval_interval: int = REINFORCE_CONFIG.EVALUATION_INTERVAL_UPDATES
     log_interval: int = REINFORCE_CONFIG.PRINT_INTERVAL_UPDATES
@@ -88,6 +96,14 @@ class ReinforceTrainingConfig:
             raise ValueError(f"eval_episodes must be >= 0, got {self.eval_episodes}")
         if self.success_threshold <= 0.0:
             raise ValueError(f"success_threshold must be positive, got {self.success_threshold}")
+        if self.baseline_mode not in SUPPORTED_BASELINE_MODES:
+            raise ValueError(
+                f"baseline_mode must be one of {SUPPORTED_BASELINE_MODES}, got {self.baseline_mode!r}"
+            )
+        if self.baseline_mode == "leave_one_out_timestep" and self.num_trajectories < 2:
+            raise ValueError(
+                f"leave_one_out_timestep baseline requires num_trajectories >= 2, got {self.num_trajectories}"
+            )
 
         # Resolve episode and update budgets without allowing silent disagreement
         if self.num_episodes is None and self.num_updates is None:
@@ -125,6 +141,7 @@ class ReinforceTrainingConfig:
 
         resolved = asdict(self)
         resolved["output_dir"] = str(output_dir)
+        resolved["init_checkpoint"] = str(self.init_checkpoint) if self.init_checkpoint is not None else None
         resolved["episode_horizon"] = SIM_CONFIG.MAX_EPISODE_STEPS
         resolved["requested_episodes"] = self.num_episodes
         resolved["requested_updates"] = self.num_updates
@@ -149,6 +166,14 @@ def parse_args(argv: list[str] | None = None) -> ReinforceTrainingConfig:
         default=REINFORCE_CONFIG.DISCOUNT_POLICY_GRADIENT,
         help="Apply leading gamma^t temporal discount factor (default: True).",
     )
+    parser.add_argument("--reward-offset", type=float, default=REINFORCE_CONFIG.REWARD_OFFSET)
+    parser.add_argument(
+        "--baseline-mode",
+        type=str,
+        choices=SUPPORTED_BASELINE_MODES,
+        default=REINFORCE_CONFIG.BASELINE_MODE,
+    )
+    parser.add_argument("--init-checkpoint", type=Path, default=None)
     parser.add_argument("--checkpoint-interval", type=int, default=REINFORCE_CONFIG.CHECKPOINT_INTERVAL_UPDATES)
     parser.add_argument("--eval-interval", type=int, default=REINFORCE_CONFIG.EVALUATION_INTERVAL_UPDATES)
     parser.add_argument("--log-interval", type=int, default=REINFORCE_CONFIG.PRINT_INTERVAL_UPDATES)
@@ -171,6 +196,9 @@ def run_training(cfg: ReinforceTrainingConfig) -> dict:
     # Deterministic initialisation of policy and main-process RNGs
     seed_everything(cfg.seed)
     policy = PolicyNetwork()
+    if cfg.init_checkpoint is not None:
+        init_ckpt = torch.load(cfg.init_checkpoint, map_location="cpu", weights_only=True)
+        policy.load_state_dict(init_ckpt["policy_state_dict"])
     optimiser = torch.optim.Adam(policy.parameters(), lr=cfg.learning_rate)
 
     # Save resolved configuration and provenance
@@ -258,6 +286,8 @@ def run_training(cfg: ReinforceTrainingConfig) -> dict:
                     discount_policy_gradient=cfg.discount_policy_gradient,
                     success_threshold=cfg.success_threshold,
                     episode_seeds=episode_seeds,
+                    reward_offset=cfg.reward_offset,
+                    baseline_mode=cfg.baseline_mode,
                 )
                 update_duration = max(time.perf_counter() - update_start, 1e-9)
 

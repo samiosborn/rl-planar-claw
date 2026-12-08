@@ -11,6 +11,7 @@ import config.reinforce as REINFORCE_CONFIG
 import config.simulation as SIM_CONFIG
 from src.algorithms.reinforce import (
     PolicyNetwork,
+    compute_leave_one_out_baselines,
     compute_policy_loss,
     compute_returns,
     compute_temporal_discount_weights,
@@ -292,3 +293,51 @@ def test_returns_and_weights_detached_from_autograd():
     assert log_probs.grad is not None
     assert returns.grad is None
     assert weights.grad is None
+
+
+# J. Reward offset & leave-one-out baseline regression tests
+def test_reward_offset_shifts_returns_by_exact_finite_horizon_constant():
+    rewards = [-1.5, -1.0, -0.5, -2.0]
+    gamma = 0.9
+    offset = 1.5
+    T = len(rewards)
+
+    orig = compute_returns(rewards, gamma, reward_offset=0.0)
+    shifted = compute_returns(rewards, gamma, reward_offset=offset)
+
+    for t in range(T):
+        remaining = T - t
+        expected_shift = offset * (1.0 - gamma ** remaining) / (1.0 - gamma)
+        assert math.isclose(shifted[t] - orig[t], expected_shift, rel_tol=1e-12, abs_tol=1e-12)
+
+
+def test_leave_one_out_baselines_exact_and_independent_of_own_trajectory():
+    batch = [
+        [10.0, 20.0],
+        [4.0, 8.0],
+        [1.0, 2.0],
+    ]
+    baselines = compute_leave_one_out_baselines(batch)
+    # For i=0: mean([4, 1]) = 2.5, mean([8, 2]) = 5.0
+    # For i=1: mean([10, 1]) = 5.5, mean([20, 2]) = 11.0
+    # For i=2: mean([10, 4]) = 7.0, mean([20, 8]) = 14.0
+    assert baselines[0] == pytest.approx([2.5, 5.0])
+    assert baselines[1] == pytest.approx([5.5, 11.0])
+    assert baselines[2] == pytest.approx([7.0, 14.0])
+
+    # Changing trajectory 0 must not change baseline[0]
+    batch_modified = [
+        [999.0, -999.0],
+        [4.0, 8.0],
+        [1.0, 2.0],
+    ]
+    baselines_modified = compute_leave_one_out_baselines(batch_modified)
+    assert baselines_modified[0] == pytest.approx(baselines[0])
+
+
+def test_leave_one_out_baseline_validation_errors():
+    with pytest.raises(ValueError, match="at least 2 trajectories"):
+        compute_leave_one_out_baselines([[1.0, 2.0]])
+
+    with pytest.raises(ValueError, match="equal-length"):
+        compute_leave_one_out_baselines([[1.0, 2.0], [1.0]])

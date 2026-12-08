@@ -1,0 +1,164 @@
+{
+  "schema": "tactile-hub-artifact-pointer",
+  "schema_version": 1,
+  "repository": "samiosborn/rl-planar-claw",
+  "repo_type": "model",
+  "source_repository": "samiosborn/rl-planar-claw",
+  "provenance": "docs/figures/reinforce_failure_diagnostics_2026-12-08_v1/README.md",
+  "generator_revision": null,
+  "regeneration_command": "uv run python -m scripts.diagnose_reinforce && uv run python -m scripts.generate_diagnostic_figures",
+  "files": [
+    {
+      "path": "bundle-manifest.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/bundle-manifest.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "4c1657f6558adffafe606f09f99c01599177e9424306068fc826f12f6e00d636",
+      "size_bytes": 2951,
+      "description": "SHA-256 and size of every other file in the bundle."
+    },
+    {
+      "path": "diagnostics.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/diagnostics.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "9e6a05f7027c86de2d1295de24f62318b1d5b43a54837072331e80bcfe356e83",
+      "size_bytes": 45586,
+      "description": "Diagnostic/pilot artefact: diagnostics.json"
+    },
+    {
+      "path": "pilot_A_baseline/config.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_A_baseline/config.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "1e78319233836ff94a22baeee758b4a186a25c69d7d0bd79796fa8387fd253a0",
+      "size_bytes": 1079,
+      "description": "Diagnostic/pilot artefact: pilot_A_baseline/config.json"
+    },
+    {
+      "path": "pilot_A_baseline/eval_metrics.jsonl",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_A_baseline/eval_metrics.jsonl",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "009ce92a49912fabcc2351ea365af59e51cb7f287b3b11d18cef117d4e03d5e4",
+      "size_bytes": 69945,
+      "description": "Diagnostic/pilot artefact: pilot_A_baseline/eval_metrics.jsonl"
+    },
+    {
+      "path": "pilot_A_baseline/train_metrics.csv",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_A_baseline/train_metrics.csv",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "2e84b1cbe46ed3dbad0a3a17ab89c42bedeea49d1019059fc8578bf6b59cfddc",
+      "size_bytes": 123329,
+      "description": "Diagnostic/pilot artefact: pilot_A_baseline/train_metrics.csv"
+    },
+    {
+      "path": "pilot_B_historical/config.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_B_historical/config.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "b84ed60cd59310f82fe2745ca5548d584275ddc514813df07eebf15ebc25b770",
+      "size_bytes": 1082,
+      "description": "Diagnostic/pilot artefact: pilot_B_historical/config.json"
+    },
+    {
+      "path": "pilot_B_historical/eval_metrics.jsonl",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_B_historical/eval_metrics.jsonl",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "8a9c250ace686900f6a07ce9147319f6fb2bee5949f8067b96fc7038f4d0d686",
+      "size_bytes": 70002,
+      "description": "Diagnostic/pilot artefact: pilot_B_historical/eval_metrics.jsonl"
+    },
+    {
+      "path": "pilot_B_historical/train_metrics.csv",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_B_historical/train_metrics.csv",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "4d0dc8b727c55ef6874fb3ae3c11d07545b6d3fbd281dc73a55596136d599fa0",
+      "size_bytes": 123721,
+      "description": "Diagnostic/pilot artefact: pilot_B_historical/train_metrics.csv"
+    },
+    {
+      "path": "pilot_C_offset_1p5/config.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_C_offset_1p5/config.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "b119e7757d53f0ccc51e0b2fc4a54fa0600312d719563773acce75b15c985e7c",
+      "size_bytes": 1081,
+      "description": "Diagnostic/pilot artefact: pilot_C_offset_1p5/config.json"
+    },
+    {
+      "path": "pilot_C_offset_1p5/eval_metrics.jsonl",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_C_offset_1p5/eval_metrics.jsonl",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "f2a28e30678e9741c37dcd21771cb4e7f4bd25608330bc3f9ccaefa3da6a1cb3",
+      "size_bytes": 70000,
+      "description": "Diagnostic/pilot artefact: pilot_C_offset_1p5/eval_metrics.jsonl"
+    },
+    {
+      "path": "pilot_C_offset_1p5/train_metrics.csv",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_C_offset_1p5/train_metrics.csv",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "de211bcbd204f879f1c30eea037ac243e73692ebd0a0c288be1fa74a774974e3",
+      "size_bytes": 124154,
+      "description": "Diagnostic/pilot artefact: pilot_C_offset_1p5/train_metrics.csv"
+    },
+    {
+      "path": "pilot_D_loo_baseline/config.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_D_loo_baseline/config.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "3a31cdba3098068a60705ff369677fcab850515508350d0e6255577f38090aab",
+      "size_bytes": 1101,
+      "description": "Diagnostic/pilot artefact: pilot_D_loo_baseline/config.json"
+    },
+    {
+      "path": "pilot_D_loo_baseline/eval_metrics.jsonl",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_D_loo_baseline/eval_metrics.jsonl",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "17c49e35e156fb5a9d26cf9f505788f420fd4947939a33530eadf144bb64d9c6",
+      "size_bytes": 69968,
+      "description": "Diagnostic/pilot artefact: pilot_D_loo_baseline/eval_metrics.jsonl"
+    },
+    {
+      "path": "pilot_D_loo_baseline/train_metrics.csv",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilot_D_loo_baseline/train_metrics.csv",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "a600d25c05d6c4efb894ea29b1378f0070d14b91de57c122e8921a0cb20f39a8",
+      "size_bytes": 123740,
+      "description": "Diagnostic/pilot artefact: pilot_D_loo_baseline/train_metrics.csv"
+    },
+    {
+      "path": "pilots_summary.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/pilots_summary.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "572be4da0932e9f94b42850bc34db61c8a474fa32e1175cf3b7e7e0517ce7eba",
+      "size_bytes": 3798,
+      "description": "Diagnostic/pilot artefact: pilots_summary.json"
+    },
+    {
+      "path": "provenance.json",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/provenance.json",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "46711faa487b82aed091d05eb886d7869524699bf8439be185543822d6bd437b",
+      "size_bytes": 840,
+      "description": "Diagnostic/pilot artefact: provenance.json"
+    },
+    {
+      "path": "reinforce_checkpoint_behaviour.pdf",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/reinforce_checkpoint_behaviour.pdf",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "e67b468bb90a150fd6adc95bb30c6573dd5c7ec1fc6e9fd8678055b8676079ba",
+      "size_bytes": 21303,
+      "description": "Diagnostic/pilot artefact: reinforce_checkpoint_behaviour.pdf"
+    },
+    {
+      "path": "reinforce_gradient_snr.pdf",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/reinforce_gradient_snr.pdf",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "859501137480bd2f6e5ba327571b612d1699c78e13f617b0fa3506cf31b57d73",
+      "size_bytes": 21054,
+      "description": "Diagnostic/pilot artefact: reinforce_gradient_snr.pdf"
+    },
+    {
+      "path": "reinforce_pilots_comparison.pdf",
+      "hub_path": "experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/reinforce_pilots_comparison.pdf",
+      "revision": "a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122",
+      "sha256": "da8f0e31e967629f27e4ce7cb2e3d427ee3d40db4d8ca75a41c04f47bf731f17",
+      "size_bytes": 48414,
+      "description": "Diagnostic/pilot artefact: reinforce_pilots_comparison.pdf"
+    }
+  ]
+}

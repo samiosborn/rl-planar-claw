@@ -86,3 +86,4 @@ Run `hub_artifacts fetch` on the relevant `artifacts.json`.
 | `docs/checkpoints/ppo/historical_2026-09-30/artifacts.json` | `model-checkpoints/ppo/historical_2026-09-30/` | `663ab203d0a621e48a7f82054ebf5539e3969ebe` |
 | `docs/checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/artifacts.json` | `model-checkpoints/reinforce/2026-12-08_discounted_seed42_9p6m/` | `2d26f0d7ef0cb7ea7befb5196503f9eecd564ef5` |
 | `docs/figures/reinforce_ppo_comparison_2026-12-08_v1/artifacts.json` | `experimental/evidence/reinforce_ppo_comparison_2026-12-08_v1/` | `e91b4fcb4ccff207c62d3eb233732fed2df84dba` |
+| `docs/figures/reinforce_failure_diagnostics_2026-12-08_v1/artifacts.json` | `experimental/evidence/reinforce_failure_diagnostics_2026-12-08_v1/` | `a5cae8f8eefe4af018f8adcb2bb3fdf3c0cc8122` |

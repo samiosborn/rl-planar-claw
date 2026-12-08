@@ -125,21 +125,40 @@ def compute_policy_entropy(policy: PolicyNetwork, states: torch.Tensor) -> torch
     return distribution.entropy().sum(dim=-1)
 
 
-# Compute returns-to-go G_t = sum_{k=t}^{T-1} gamma^{k-t} r_k
-def compute_returns(rewards, gamma: float) -> list[float]:
+SUPPORTED_BASELINE_MODES = ("none", "leave_one_out_timestep")
+
+
+# Compute returns-to-go G_t = sum_{k=t}^{T-1} gamma^{k-t} (r_k + reward_offset)
+def compute_returns(rewards, gamma: float, reward_offset: float = 0.0) -> list[float]:
     # Initialise
     G = 0.0
     returns = []
 
     # Compute return-to-go backwards
     for reward in reversed(rewards):
-        G = reward + gamma * G
+        G = (reward + reward_offset) + gamma * G
         returns.append(G)
 
     # Restore chronological order
     returns.reverse()
 
     return returns
+
+
+# Compute leave-one-out per-timestep Monte Carlo baselines b_{i,t} = (1/(N-1)) sum_{j!=i} G_{j,t}
+def compute_leave_one_out_baselines(batch_returns: list[list[float]]) -> list[list[float]]:
+    n = len(batch_returns)
+    if n < 2:
+        raise ValueError(f"leave_one_out_timestep baseline requires at least 2 trajectories, got {n}")
+    lengths = {len(r) for r in batch_returns}
+    if len(lengths) != 1:
+        raise ValueError(
+            f"leave_one_out_timestep baseline requires equal-length trajectories, got lengths {sorted(lengths)}"
+        )
+    arr = np.asarray(batch_returns, dtype=np.float64)
+    col_sums = arr.sum(axis=0, keepdims=True)
+    baselines = (col_sums - arr) / float(n - 1)
+    return baselines.tolist()
 
 
 # Compute leading temporal discount weights [1, gamma, gamma^2, ...] for a single trajectory
@@ -281,7 +300,14 @@ def train_batch(
     discount_policy_gradient: bool = True,
     success_threshold: float = 0.05,
     episode_seeds: list[int] | None = None,
+    reward_offset: float = 0.0,
+    baseline_mode: str = "none",
 ):
+    if baseline_mode not in SUPPORTED_BASELINE_MODES:
+        raise ValueError(
+            f"Unsupported baseline_mode {baseline_mode!r}; expected one of {SUPPORTED_BASELINE_MODES}"
+        )
+
     # Local import avoids a circular import
     from src.parallel_rollout import collect_trajectories_parallel
 
@@ -311,6 +337,18 @@ def train_batch(
             episode_seeds=episode_seeds,
         )
 
+    # Compute original (unshifted) and training (optionally shifted) returns-to-go
+    orig_returns_batch = [compute_returns(t["rewards"], gamma, reward_offset=0.0) for t in trajectories]
+    if reward_offset != 0.0:
+        train_returns_batch = [compute_returns(t["rewards"], gamma, reward_offset=reward_offset) for t in trajectories]
+    else:
+        train_returns_batch = orig_returns_batch
+
+    if baseline_mode == "leave_one_out_timestep":
+        baselines_batch = compute_leave_one_out_baselines(train_returns_batch)
+    else:
+        baselines_batch = None
+
     # Initialise per-trajectory diagnostics
     losses = []
     episode_lengths = []
@@ -320,7 +358,7 @@ def train_batch(
     mean_entropies = []
 
     # Recompute log pi_theta(a_t | s_t) with autograd and accumulate gradients
-    for trajectory in trajectories:
+    for idx, trajectory in enumerate(trajectories):
         states = torch.tensor(np.array(trajectory["states"]), dtype=torch.float32)
         actions = torch.tensor(np.array(trajectory["actions"]), dtype=torch.long)
 
@@ -331,8 +369,13 @@ def train_batch(
         with torch.no_grad():
             mean_entropies.append(distribution.entropy().sum(dim=-1).mean().item())
 
-        returns_list = compute_returns(trajectory["rewards"], gamma)
-        returns = torch.tensor(returns_list, dtype=log_probs.dtype, device=log_probs.device)
+        train_returns_list = train_returns_batch[idx]
+        if baselines_batch is not None:
+            effective_returns_list = [g - b for g, b in zip(train_returns_list, baselines_batch[idx])]
+        else:
+            effective_returns_list = train_returns_list
+
+        returns = torch.tensor(effective_returns_list, dtype=log_probs.dtype, device=log_probs.device)
         discount_weights = compute_temporal_discount_weights(
             len(trajectory["rewards"]),
             gamma,
@@ -347,11 +390,11 @@ def train_batch(
         # Average trajectory losses by backpropagating loss / N for each trajectory
         (loss / len(trajectories)).backward()
 
-        # Record diagnostics
+        # Record diagnostics (always under original unshifted environment rewards)
         losses.append(loss.item())
         episode_lengths.append(trajectory["episode_length"])
         undiscounted_returns.append(float(sum(trajectory["rewards"])))
-        discounted_returns.append(float(returns_list[0]))
+        discounted_returns.append(float(orig_returns_batch[idx][0]))
         final_abs_errors.append(_final_abs_angle_error(trajectory))
 
     # Gradient norm measured before optimiser.step() (no gradient clipping)
